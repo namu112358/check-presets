@@ -37,7 +37,7 @@
       }
     ],
     "unicorn/no-abusive-eslint-disable": "error",
-    "development-rule/no-comments": "error",
+    "check-presets/no-comments": "error",
     "max-depth": ["error", 3],
     "no-else-return": "error",
     "no-useless-catch": "error",

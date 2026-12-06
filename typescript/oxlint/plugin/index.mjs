@@ -45,4 +45,4 @@ const noComments = {
   },
 };
 
-export default { meta: { name: "development-rule" }, rules: { "no-comments": noComments } };
+export default { meta: { name: "check-presets" }, rules: { "no-comments": noComments } };

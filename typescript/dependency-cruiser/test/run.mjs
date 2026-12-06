@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
+import { cruiseArgs } from "../args.mjs";
 import base from "../base.mjs";
 import { verdict } from "../verdict.mjs";
 
@@ -24,5 +25,21 @@ test("共通の決まりは、すべて止める扱い", () => {
     "no-circular:error",
     "not-to-unresolvable:error",
     "no-test-from-production:error",
+  ]);
+});
+
+test("今ある違反の一覧があるときだけ、そこに載った違反を数えない", () => {
+  assert.deepEqual(cruiseArgs(["src"], false, "out.json"), [
+    "--config",
+    ".dependency-cruiser.mjs",
+    "-T",
+    "json",
+    "-f",
+    "out.json",
+    "src",
+  ]);
+  assert.deepEqual(cruiseArgs(["src"], true, "out.json").slice(2, 4), [
+    "--ignore-known",
+    ".dependency-cruiser-known-violations.json",
   ]);
 });
