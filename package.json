@@ -1,0 +1,59 @@
+{
+  "name": "check-presets",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TypeScript と日本語の Markdown のための、共有できる検査と整形の設定",
+  "license": "MIT",
+  "files": [
+    "document/",
+    "typescript/"
+  ],
+  "type": "commonjs",
+  "main": "./document/textlint/index.js",
+  "exports": {
+    ".": "./document/textlint/index.js",
+    "./markdownlint": "./document/markdownlint.json",
+    "./typescript/tsconfig.json": "./typescript/tsconfig.json",
+    "./package.json": "./package.json",
+    "./typescript/oxfmt.json": "./typescript/oxfmt.json"
+  },
+  "scripts": {
+    "test": "node document/textlint/test/run.mjs && node typescript/oxlint/test/run.mjs",
+    "lint": "oxlint",
+    "lint:docs": "textlint README.md \"*/README.md\"",
+    "lint:md": "markdownlint-cli2 README.md \"*/README.md\"",
+    "format": "oxfmt -c oxfmt.config.mjs",
+    "format:check": "oxfmt -c oxfmt.config.mjs --check",
+    "check": "npm test && npm run lint && npm run format:check && npm run lint:docs && npm run lint:md"
+  },
+  "dependencies": {
+    "textlint-rule-ja-space-between-half-and-full-width": "3.1.0",
+    "textlint-rule-preset-ja-technical-writing": "12.0.2"
+  },
+  "devDependencies": {
+    "@textlint/kernel": "15.8.0",
+    "@textlint/textlint-plugin-markdown": "15.8.0",
+    "markdownlint-cli2": "0.24.2",
+    "oxfmt": "0.81.0",
+    "oxlint": "1.96.0",
+    "oxlint-tsgolint": "7.0.2009",
+    "textlint": "15.8.0",
+    "textlint-rule-preset-development-rule": "file:."
+  },
+  "peerDependencies": {
+    "oxlint": ">=1.96.0",
+    "oxlint-tsgolint": ">=7",
+    "textlint": ">=15"
+  },
+  "peerDependenciesMeta": {
+    "oxlint": {
+      "optional": true
+    },
+    "oxlint-tsgolint": {
+      "optional": true
+    },
+    "textlint": {
+      "optional": true
+    }
+  }
+}

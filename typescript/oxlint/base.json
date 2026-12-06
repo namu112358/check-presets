@@ -1,0 +1,151 @@
+{
+  "plugins": ["typescript", "unicorn", "oxc", "import", "promise"],
+  "jsPlugins": ["./plugin/index.mjs"],
+  "categories": {
+    "correctness": "error"
+  },
+  "rules": {
+    "no-unused-vars": "error",
+    "max-lines": [
+      "error",
+      {
+        "max": 300,
+        "skipBlankLines": true,
+        "skipComments": true
+      }
+    ],
+    "max-lines-per-function": [
+      "error",
+      {
+        "max": 50,
+        "skipBlankLines": true,
+        "skipComments": true
+      }
+    ],
+    "complexity": ["error", 10],
+    "import/no-cycle": "error",
+    "import/no-dynamic-require": [
+      "error",
+      {
+        "esmodule": true
+      }
+    ],
+    "oxc/no-barrel-file": [
+      "error",
+      {
+        "threshold": 0
+      }
+    ],
+    "unicorn/no-abusive-eslint-disable": "error",
+    "development-rule/no-comments": "error",
+    "max-depth": ["error", 3],
+    "no-else-return": "error",
+    "no-useless-catch": "error",
+    "unicorn/no-lonely-if": "error"
+  },
+  "overrides": [
+    {
+      "files": ["**/*.{ts,tsx,mts,cts}"],
+      "rules": {
+        "typescript/no-floating-promises": [
+          "error",
+          {
+            "allowForKnownSafeCalls": [
+              {
+                "from": "package",
+                "package": "node:test",
+                "name": [
+                  "test",
+                  "it",
+                  "describe",
+                  "suite",
+                  "before",
+                  "after",
+                  "beforeEach",
+                  "afterEach"
+                ]
+              }
+            ]
+          }
+        ],
+        "typescript/no-misused-promises": [
+          "error",
+          {
+            "checksVoidReturn": {
+              "attributes": false
+            }
+          }
+        ],
+        "typescript/switch-exhaustiveness-check": "error",
+        "typescript/no-unnecessary-type-assertion": "error",
+        "typescript/return-await": ["error", "error-handling-correctness-only"],
+        "typescript/no-deprecated": "error",
+        "typescript/no-explicit-any": "error",
+        "typescript/no-non-null-assertion": "error",
+        "typescript/no-require-imports": "error",
+        "typescript/ban-ts-comment": [
+          "error",
+          {
+            "ts-expect-error": "allow-with-description",
+            "ts-ignore": true,
+            "ts-nocheck": true,
+            "ts-check": false,
+            "minimumDescriptionLength": 10
+          }
+        ]
+      }
+    },
+    {
+      "files": ["**/*.{ts,mts,cts}"],
+      "rules": {
+        "typescript/strict-boolean-expressions": [
+          "error",
+          {
+            "allowString": true,
+            "allowNumber": true,
+            "allowNullableObject": true,
+            "allowNullableBoolean": true,
+            "allowNullableString": true,
+            "allowNullableEnum": true,
+            "allowNullableNumber": false,
+            "allowAny": true
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "**/__tests__/**",
+        "**/tests/**",
+        "**/e2e/**",
+        "**/*.{test,spec}.{ts,tsx,mts,cts,js,mjs}"
+      ],
+      "rules": {
+        "max-lines": "off",
+        "max-lines-per-function": "off",
+        "complexity": "off",
+        "typescript/no-non-null-assertion": "off",
+        "typescript/unbound-method": "off",
+        "no-restricted-properties": [
+          "error",
+          {
+            "property": "only",
+            "message": "only を残すと、ほかのテストが動かない。外してから commit する。"
+          },
+          {
+            "property": "skip",
+            "message": "テストは skip しない。不安定なテストは、Issue に記録して人に知らせる。"
+          },
+          {
+            "property": "fixme",
+            "message": "テストは skip しない。不安定なテストは、Issue に記録して人に知らせる。"
+          },
+          {
+            "property": "todo",
+            "message": "中身の無いテストを残さない。"
+          }
+        ]
+      }
+    }
+  ]
+}

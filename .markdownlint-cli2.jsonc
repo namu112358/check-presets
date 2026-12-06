@@ -1,0 +1,4 @@
+// このリポジトリ自身の Markdown の形の検査。集めた設定（document/markdownlint.json）をそのまま使う。
+{
+  "config": { "extends": "./document/markdownlint.json" },
+}

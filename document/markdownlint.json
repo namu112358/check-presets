@@ -1,0 +1,11 @@
+{
+  "default": false,
+  "MD001": true,
+  "MD024": { "siblings_only": true },
+  "MD025": true,
+  "MD040": true,
+  "MD045": true,
+  "MD055": { "style": "leading_and_trailing" },
+  "MD056": true,
+  "MD058": true
+}

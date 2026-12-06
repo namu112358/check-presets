@@ -1,0 +1,11 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "extends": ["./typescript/oxlint/base.json"],
+  "options": {
+    "typeAware": true,
+    "reportUnusedDisableDirectives": "error",
+    "respectEslintDisableDirectives": false,
+    "denyWarnings": true
+  },
+  "ignorePatterns": ["document/textlint/test/fixtures/**", "typescript/oxlint/test/fixtures/**"]
+}

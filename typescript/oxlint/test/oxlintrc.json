@@ -1,0 +1,4 @@
+{
+  "jsPlugins": ["../plugin/index.mjs"],
+  "rules": { "development-rule/no-comments": "error" }
+}
