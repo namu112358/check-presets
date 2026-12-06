@@ -2,16 +2,20 @@
 
 TypeScript と JavaScript のコードのための検査です。型（tsconfig）・Lint（Oxlint）・整形（Oxfmt）の 3 つを、それぞれ 1 つの道具に持たせます。
 
+<!-- catalog:start -->
+
 | もの | 場所 | 役目 |
 | --- | --- | --- |
 | tsconfig の土台 | `tsconfig.json` | 型の検査の厳しさ |
-| Oxlint の設定 | `oxlint/base.json`・`react.json`・`next.json` | 書き方の誤りと、大きさの上限 |
+| Oxlint の設定 | `oxlint/base.json`・`oxlint/react.json`・`oxlint/next.json` | 書き方の誤りと、大きさの上限 |
 | Oxfmt の設定 | `oxfmt.json` | 整形と、import の並べ替え |
 | dependency-cruiser の設定 | `dependency-cruiser/base.mjs` | 依存の向きの共通の決まり |
 | 依存の向きの合否 | `check-depcruise` のコマンド | dependency-cruiser の結果から合否を決める |
 | jscpd の設定 | `jscpd.json` | コードの重複 |
 | Vitest の設定 | `vitest/base.mjs` | テストの動かし方 |
 | Playwright の設定 | `playwright/base.mjs` | 画面のテストの動かし方 |
+
+<!-- catalog:end -->
 
 ## 使い方
 

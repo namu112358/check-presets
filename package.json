@@ -9,7 +9,8 @@
   },
   "files": [
     "document/",
-    "typescript/"
+    "typescript/",
+    "catalog.json"
   ],
   "type": "commonjs",
   "main": "./document/textlint/index.js",
@@ -22,16 +23,19 @@
     "./typescript/dependency-cruiser/base.mjs": "./typescript/dependency-cruiser/base.mjs",
     "./typescript/jscpd.json": "./typescript/jscpd.json",
     "./typescript/vitest/base.mjs": "./typescript/vitest/base.mjs",
-    "./typescript/playwright/base.mjs": "./typescript/playwright/base.mjs"
+    "./typescript/playwright/base.mjs": "./typescript/playwright/base.mjs",
+    "./catalog.json": "./catalog.json"
   },
   "scripts": {
-    "test": "node document/textlint/test/run.mjs && node typescript/oxlint/test/run.mjs && node --test typescript/dependency-cruiser/test/run.mjs && node typescript/vitest/test/run.mjs && node typescript/playwright/test/run.mjs",
+    "test": "node document/textlint/test/run.mjs && node typescript/oxlint/test/run.mjs && node --test typescript/dependency-cruiser/test/run.mjs && node typescript/vitest/test/run.mjs && node typescript/playwright/test/run.mjs && node scripts/test/catalog.mjs",
     "lint": "oxlint",
     "lint:docs": "textlint README.md \"*/README.md\"",
     "lint:md": "markdownlint-cli2 README.md \"*/README.md\"",
     "format": "oxfmt -c oxfmt.config.mjs",
     "format:check": "oxfmt -c oxfmt.config.mjs --check",
-    "check": "npm test && npm run lint && npm run format:check && npm run lint:docs && npm run lint:md"
+    "check": "npm test && npm run catalog:check && npm run lint && npm run format:check && npm run lint:docs && npm run lint:md",
+    "catalog": "node scripts/catalog.mjs",
+    "catalog:check": "node scripts/catalog.mjs --check"
   },
   "dependencies": {
     "textlint-rule-ja-space-between-half-and-full-width": "3.1.0",

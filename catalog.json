@@ -1,0 +1,33 @@
+{
+  "document": [
+    { "name": "textlint のプリセット", "files": ["textlint/index.js"], "role": "書き方の検査" },
+    { "name": "markdownlint の設定", "files": ["markdownlint.json"], "role": "Markdown の形の検査" }
+  ],
+  "typescript": [
+    { "name": "tsconfig の土台", "files": ["tsconfig.json"], "role": "型の検査の厳しさ" },
+    {
+      "name": "Oxlint の設定",
+      "files": ["oxlint/base.json", "oxlint/react.json", "oxlint/next.json"],
+      "role": "書き方の誤りと、大きさの上限"
+    },
+    { "name": "Oxfmt の設定", "files": ["oxfmt.json"], "role": "整形と、import の並べ替え" },
+    {
+      "name": "dependency-cruiser の設定",
+      "files": ["dependency-cruiser/base.mjs"],
+      "role": "依存の向きの共通の決まり"
+    },
+    {
+      "name": "依存の向きの合否",
+      "command": "check-depcruise",
+      "files": ["dependency-cruiser/check.mjs"],
+      "role": "dependency-cruiser の結果から合否を決める"
+    },
+    { "name": "jscpd の設定", "files": ["jscpd.json"], "role": "コードの重複" },
+    { "name": "Vitest の設定", "files": ["vitest/base.mjs"], "role": "テストの動かし方" },
+    {
+      "name": "Playwright の設定",
+      "files": ["playwright/base.mjs"],
+      "role": "画面のテストの動かし方"
+    }
+  ]
+}

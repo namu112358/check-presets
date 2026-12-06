@@ -2,10 +2,14 @@
 
 日本語で書く Markdown の文書のための検査です。
 
+<!-- catalog:start -->
+
 | もの | 場所 | 役目 |
 | --- | --- | --- |
 | textlint のプリセット | `textlint/index.js` | 書き方の検査 |
 | markdownlint の設定 | `markdownlint.json` | Markdown の形の検査 |
+
+<!-- catalog:end -->
 
 ## 使い方
 
