@@ -21,10 +21,11 @@
     "./typescript/oxfmt.json": "./typescript/oxfmt.json",
     "./typescript/dependency-cruiser/base.mjs": "./typescript/dependency-cruiser/base.mjs",
     "./typescript/jscpd.json": "./typescript/jscpd.json",
-    "./typescript/vitest/base.mjs": "./typescript/vitest/base.mjs"
+    "./typescript/vitest/base.mjs": "./typescript/vitest/base.mjs",
+    "./typescript/playwright/base.mjs": "./typescript/playwright/base.mjs"
   },
   "scripts": {
-    "test": "node document/textlint/test/run.mjs && node typescript/oxlint/test/run.mjs && node --test typescript/dependency-cruiser/test/run.mjs && node typescript/vitest/test/run.mjs",
+    "test": "node document/textlint/test/run.mjs && node typescript/oxlint/test/run.mjs && node --test typescript/dependency-cruiser/test/run.mjs && node typescript/vitest/test/run.mjs && node typescript/playwright/test/run.mjs",
     "lint": "oxlint",
     "lint:docs": "textlint README.md \"*/README.md\"",
     "lint:md": "markdownlint-cli2 README.md \"*/README.md\"",
@@ -37,6 +38,7 @@
     "textlint-rule-preset-ja-technical-writing": "12.1.0"
   },
   "devDependencies": {
+    "@playwright/test": "1.65.2",
     "@textlint/kernel": "16.1.4",
     "@textlint/textlint-plugin-markdown": "16.1.4",
     "conventional-changelog-conventionalcommits": "10.4.1",
@@ -50,6 +52,7 @@
     "vitest": "5.1.2"
   },
   "peerDependencies": {
+    "@playwright/test": ">=1.50",
     "dependency-cruiser": ">=18",
     "jscpd": ">=5",
     "oxlint": ">=1.96.0",
@@ -74,6 +77,9 @@
       "optional": true
     },
     "vitest": {
+      "optional": true
+    },
+    "@playwright/test": {
       "optional": true
     }
   }

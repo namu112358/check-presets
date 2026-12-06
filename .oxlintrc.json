@@ -10,6 +10,7 @@
   "ignorePatterns": [
     "document/textlint/test/fixtures/**",
     "typescript/oxlint/test/fixtures/**",
-    "typescript/vitest/test/fixtures/**"
+    "typescript/vitest/test/fixtures/**",
+    "typescript/playwright/test/fixtures/**"
   ]
 }

@@ -45,7 +45,7 @@ npm には公開していません。Git のタグで版を指定して入れま
 
 版は `vX.Y.Z` の形です。PR の題は [Conventional Commits](https://www.conventionalcommits.org/ja/v1.0.0/) の形（`<種類>: <日本語の文>`）で書きます。
 
-main にマージするたびに、semantic-release が題の頭から次の版を決め、タグと Release を作ります。版を出さない変更（`docs:`・`ci:`・`chore:` など）だけなら、版は上がりません。
+main へのマージのたびに、semantic-release が題の頭から次の版を決め、タグと Release を作ります。版を出さない変更（`docs:`・`ci:`・`chore:` など）だけなら、版は上がりません。
 
 | 変更 | 題の頭 | 版 |
 | --- | --- | --- |

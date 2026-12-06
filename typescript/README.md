@@ -11,6 +11,7 @@ TypeScript と JavaScript のコードのための検査です。型（tsconfig�
 | 依存の向きの合否 | `check-depcruise` のコマンド | dependency-cruiser の結果から合否を決める |
 | jscpd の設定 | `jscpd.json` | コードの重複 |
 | Vitest の設定 | `vitest/base.mjs` | テストの動かし方 |
+| Playwright の設定 | `playwright/base.mjs` | 画面のテストの動かし方 |
 
 ## 使い方
 
@@ -227,3 +228,27 @@ export default mergeConfig(
 ```
 
 対象のファイルや、ブラウザの環境などは、使う側で足します。
+
+## 画面のテスト（Playwright）
+
+落ちたテストを流し直して通すことを、止めます。
+
+| 設定 | 理由 |
+| --- | --- |
+| `forbidOnly: true` | `only` を残すと、ほかのテストが黙って外れる。CI の外でも止める |
+| `retries: 0` | 落ちたテストを流し直して通すと、不安定なテストが隠れる |
+| `failOnFlakyTests: true` | テストの側で再試行を足しても、2 回め以降に通ったテストを落とす |
+
+`playwright.config.ts`:
+
+```ts
+import { defineConfig } from "@playwright/test";
+import base from "textlint-rule-preset-check-presets/typescript/playwright/base.mjs";
+
+export default defineConfig({
+  ...base,
+  testDir: "e2e",
+});
+```
+
+Playwright には設定を混ぜる関数が無いので、広げて足します。テストの置き場・ブラウザ・起動するサーバーは、使う側で決めます。
