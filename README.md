@@ -27,19 +27,33 @@ TypeScript のコードと、日本語で書く Markdown の文書のための�
 
 ## 入れ方
 
-npm には公開していません。Git の commit を指定して入れます。
+npm には公開していません。Git のタグで版を指定して入れます。
 
 ```json
 {
   "devDependencies": {
-    "textlint-rule-preset-check-presets": "github:namu112358/check-presets#<commit の SHA>"
+    "textlint-rule-preset-check-presets": "github:namu112358/check-presets#v1.0.0"
   }
 }
 ```
 
 - 左の名前は、この形のままにします。textlint は、名前が `textlint-rule-preset-` で始まるパッケージをプリセットとして読むためです。
-- 右は、タグではなく commit の SHA で固定します。タグは後から付け替えられるためです。
-- 新しいルールを取り込むときは、SHA を書き換えて、検査を流します。Dependabot の `npm` の更新でも上がります。
+- 右は、版のタグで指定します。入る commit は lockfile が記録するので、`--frozen-lockfile` で入れる限り、タグを付け替えられても中身は変わりません。
+- 新しい版は、Dependabot の `npm` の更新が PR で出します。変わった中身は、Release の説明（`CHANGELOG.md`）にあります。
+
+### 版
+
+版は `vX.Y.Z` の形です。PR の題は [Conventional Commits](https://www.conventionalcommits.org/ja/v1.0.0/) の形（`<種類>: <日本語の文>`）で書きます。
+
+main にマージすると、release-please が次の版の PR を作ります。その PR をマージすると、タグと Release ができます。
+
+| 変更 | 題の頭 | 版 |
+| --- | --- | --- |
+| 使う側の書き換えが要る（ファイルや名前を消す・変える） | `feat!:`・`fix!:` | メジャー |
+| ルールや設定を足す・強める | `feat:` | マイナー |
+| それ以外の直し | `fix:` | パッチ |
+
+ルールを足すと、使う側の CI は落ちることがあります。落ちた所は、直すか、[今ある違反の一覧](typescript/README.md#今あるコードに入れるとき)に載せて据え置きます。
 
 向け先ごとの設定の書き方は、それぞれの説明にあります。
 
