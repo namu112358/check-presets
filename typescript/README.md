@@ -7,6 +7,9 @@ TypeScript と JavaScript のコードのための検査です。型（tsconfig�
 | tsconfig の土台 | `tsconfig.json` | 型の検査の厳しさ |
 | Oxlint の設定 | `oxlint/base.json`・`react.json`・`next.json` | 書き方の誤りと、大きさの上限 |
 | Oxfmt の設定 | `oxfmt.json` | 整形と、import の並べ替え |
+| dependency-cruiser の設定 | `dependency-cruiser/base.mjs` | 依存の向きの共通の決まり |
+| 依存の向きの合否 | `check-depcruise` のコマンド | dependency-cruiser の結果から合否を決める |
+| jscpd の設定 | `jscpd.json` | コードの重複 |
 
 ## 使い方
 
@@ -138,3 +141,46 @@ Markdown は整形しません。文書の形は、[文書向け](../document/RE
 ルールは、今あるコードに合わせて緩めません。違反を直してから、CI に入れます。
 
 整形は、入れるときに、全体を 1 回で整形します。その commit は、`.git-blame-ignore-revs` に書いて、`git blame` から外します。
+
+## 依存の向き（dependency-cruiser）
+
+共通の決まりは 3 つです。リポジトリの層の決まりは、使う側で足します。
+
+| 決まり | 理由 |
+| --- | --- |
+| `no-circular` | 循環した依存は、読み込みの順で動きが変わり、分けて直せなくなる |
+| `not-to-unresolvable` | 解決できない import は、動かして初めて落ちる |
+| `no-test-from-production` | テストのコードを、テスト以外から読まない |
+
+`.dependency-cruiser.mjs`:
+
+```js
+import base from "textlint-rule-preset-development-rule/typescript/dependency-cruiser/base.mjs";
+
+export default {
+  ...base,
+  forbidden: [...base.forbidden],
+};
+```
+
+TypeScript のファイルは swc で読みます（`parser: "swc"`）。使う側に `dependency-cruiser` と `@swc/core` を入れます。
+
+合否は、`check-depcruise <対象のパス>...` で決めます。結果の数を見て合否を決めるコマンドです。
+
+dependency-cruiser の終了コードは使いません。違反の件数そのもので 256 件で 0 に戻り、1 つもファイルを読めなくても通るためです。
+
+```json
+{
+  "lint:arch": "check-depcruise src scripts tests"
+}
+```
+
+## 重複（jscpd）
+
+重複は 1 つでも止めます。テスト・文書・設定のファイルは見ません。jscpd には設定を読み込む仕組みが無いので、`--config` で場所を渡します。
+
+```json
+{
+  "lint:dup": "jscpd --config node_modules/textlint-rule-preset-development-rule/typescript/jscpd.json src scripts"
+}
+```
