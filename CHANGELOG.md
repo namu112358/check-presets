@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.1.0](https://github.com/namu112358/check-presets/compare/v1.0.0...v1.1.0) (2026-12-06)
+
+
+### Features
+
+* Vitest の共通の設定を足す ([#7](https://github.com/namu112358/check-presets/issues/7)) ([1f1f613](https://github.com/namu112358/check-presets/commit/1f1f613d07d50e02600852b385e0898bdc2dce5c))
+
+
+### Bug Fixes
+
+* release-please が書く版の一覧を、整形の検査から外す ([#6](https://github.com/namu112358/check-presets/issues/6)) ([a4188c8](https://github.com/namu112358/check-presets/commit/a4188c891610452cdf9b06cc4fb184c17ef0e9a7))
+
 ## [1.0.0](https://github.com/namu112358/check-presets/compare/v0.1.0...v1.0.0) (2026-12-06)
 
 
