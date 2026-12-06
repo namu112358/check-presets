@@ -39,19 +39,20 @@ npm には公開していません。Git のタグで版を指定して入れま
 
 - 左の名前は、この形のままにします。textlint は、名前が `textlint-rule-preset-` で始まるパッケージをプリセットとして読むためです。
 - 右は、版のタグで指定します。入る commit は lockfile が記録するので、`--frozen-lockfile` で入れる限り、タグを付け替えられても中身は変わりません。
-- 新しい版は、Dependabot の `npm` の更新が PR で出します。変わった中身は、Release の説明（`CHANGELOG.md`）にあります。
+- 新しい版は、Dependabot の `npm` の更新が PR で出します。変わった中身は、GitHub の Release の説明にあります。
 
 ### 版
 
 版は `vX.Y.Z` の形です。PR の題は [Conventional Commits](https://www.conventionalcommits.org/ja/v1.0.0/) の形（`<種類>: <日本語の文>`）で書きます。
 
-main にマージすると、release-please が次の版の PR を作ります。その PR をマージすると、タグと Release ができます。
+main にマージするたびに、semantic-release が題の頭から次の版を決め、タグと Release を作ります。版を出さない変更（`docs:`・`ci:`・`chore:` など）だけなら、版は上がりません。
 
 | 変更 | 題の頭 | 版 |
 | --- | --- | --- |
 | 使う側の書き換えが要る（ファイルや名前を消す・変える） | `feat!:`・`fix!:` | メジャー |
 | ルールや設定を足す・強める | `feat:` | マイナー |
 | それ以外の直し | `fix:` | パッチ |
+| 使う側に届かない変更（文書・CI・このリポジトリの道具） | `docs:`・`ci:`・`chore:` など | 上がらない |
 
 ルールを足すと、使う側の CI は落ちることがあります。落ちた所は、直すか、[今ある違反の一覧](typescript/README.md#今あるコードに入れるとき)に載せて据え置きます。
 
