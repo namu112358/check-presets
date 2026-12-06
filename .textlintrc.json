@@ -1,5 +1,5 @@
 {
   "rules": {
-    "preset-development-rule": true
+    "preset-check-presets": true
   }
 }

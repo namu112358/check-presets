@@ -3,7 +3,7 @@ import { readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const dir = fileURLToPath(new URL("./fixtures/", import.meta.url));
-const RULE = "development-rule(no-comments)";
+const RULE = "check-presets(no-comments)";
 
 function count(file) {
   const run = spawnSync("npx", ["oxlint", "-c", "../oxlintrc.json", "--format", "unix", file], {

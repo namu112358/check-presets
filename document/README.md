@@ -16,7 +16,7 @@
 ```json
 {
   "rules": {
-    "preset-development-rule": true
+    "preset-check-presets": true
   }
 }
 ```
@@ -25,7 +25,7 @@
 
 ```json
 {
-  "config": { "extends": "./node_modules/textlint-rule-preset-development-rule/document/markdownlint.json" }
+  "config": { "extends": "./node_modules/textlint-rule-preset-check-presets/document/markdownlint.json" }
 }
 ```
 
@@ -43,7 +43,7 @@
 ```json
 {
   "rules": {
-    "preset-development-rule": {
+    "preset-check-presets": {
       "paragraph-sentences": { "severity": "error", "max": 4 }
     }
   }

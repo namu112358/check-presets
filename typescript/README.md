@@ -25,9 +25,9 @@ npm install --save-dev --save-exact oxlint oxlint-tsgolint oxfmt
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "extends": [
-    "./node_modules/textlint-rule-preset-development-rule/typescript/oxlint/base.json",
-    "./node_modules/textlint-rule-preset-development-rule/typescript/oxlint/react.json",
-    "./node_modules/textlint-rule-preset-development-rule/typescript/oxlint/next.json"
+    "./node_modules/textlint-rule-preset-check-presets/typescript/oxlint/base.json",
+    "./node_modules/textlint-rule-preset-check-presets/typescript/oxlint/react.json",
+    "./node_modules/textlint-rule-preset-check-presets/typescript/oxlint/next.json"
   ],
   "options": {
     "typeAware": true,
@@ -43,7 +43,7 @@ npm install --save-dev --save-exact oxlint oxlint-tsgolint oxfmt
 `oxfmt.config.mjs`:
 
 ```js
-import base from "textlint-rule-preset-development-rule/typescript/oxfmt.json" with { type: "json" };
+import base from "textlint-rule-preset-check-presets/typescript/oxfmt.json" with { type: "json" };
 
 export default base;
 ```
@@ -58,7 +58,7 @@ Oxfmt が自分で見つける設定ファイルは `.oxfmtrc.json` だけなの
 
 ```json
 {
-  "extends": ["textlint-rule-preset-development-rule/typescript/tsconfig.json"]
+  "extends": ["textlint-rule-preset-check-presets/typescript/tsconfig.json"]
 }
 ```
 
@@ -93,7 +93,7 @@ Oxfmt が自分で見つける設定ファイルは `.oxfmtrc.json` だけなの
 | `no-explicit-any`・`no-non-null-assertion`・`ban-ts-comment` | 型の検査を黙らせる書き方 | 黙らせた所から、型で防げたはずの誤りが入る |
 | `strict-boolean-expressions` | 数を真偽として使う条件 | 0 を「無い」と読み違える誤りを止める |
 | `max-lines`（300）・`max-lines-per-function`（50）・`complexity`（10） | 大きすぎるファイル・関数、入り組んだ分かれ道 | 読む人も AI も、1 度に追える大きさに保つ |
-| `development-rule/no-comments` | コメント | コメントは、コードとずれても検査が通る。名前・型・関数の分け方で伝える |
+| `check-presets/no-comments` | コメント | コメントは、コードとずれても検査が通る。名前・型・関数の分け方で伝える |
 | `max-depth`（3）・`no-else-return`・`unicorn/no-lonely-if` | 深い入れ子、早く返せば要らない `else` | 入れ子が深いと、どの条件の中にいるかを追えなくなる |
 | `no-useless-catch` | 受けた例外をそのまま投げ直すだけの `catch` | 何もしない `try` は、読む所を増やすだけ |
 | `import/no-cycle` | import の循環 | 読み込みの順で動きが変わり、分けて直せなくなる |
@@ -110,7 +110,7 @@ Oxfmt が自分で見つける設定ファイルは `.oxfmtrc.json` だけなの
 
 ### コメントのルール
 
-`development-rule/no-comments` は、自作のルールです。Oxlint の JS プラグインの仕組みで動きます。場所は `oxlint/plugin/index.mjs` です。
+`check-presets/no-comments` は、自作のルールです。Oxlint の JS プラグインの仕組みで動きます。場所は `oxlint/plugin/index.mjs` です。
 
 残せるコメントは、次の 5 つだけです。
 
@@ -138,7 +138,20 @@ Markdown は整形しません。文書の形は、[文書向け](../document/RE
 
 ## 今あるコードに入れるとき
 
-ルールは、今あるコードに合わせて緩めません。違反を直してから、CI に入れます。
+ルールは、今あるコードに合わせて緩めません。今ある違反は、一覧（ベースライン）に載せて据え置き、新しい違反だけを止めます。
+
+| 道具 | 据え置き方 |
+| --- | --- |
+| Oxlint | `oxlint --suppress-all` で `oxlint-suppressions.json` を作る |
+| dependency-cruiser | `depcruise --config .dependency-cruiser.mjs -T baseline -f .dependency-cruiser-known-violations.json <対象>` で一覧を作る。`check-depcruise` は、この一覧があれば、載った違反を数えない |
+| tsc・jscpd・textlint・markdownlint | 一覧を持てないので、違反を直してから入れる |
+
+- 一覧のファイルは commit し、`CODEOWNERS` で持ち主の承認を要るようにします。
+- 一覧は減らす一方にします。Oxlint は、直した違反が一覧に残ると落ちます。`oxlint --prune-suppressions` で消します。
+- 新しい違反を一覧に足す目的で、`--suppress-all` を流し直しません。
+- Oxlint の一覧は、ファイルとルールごとの件数で数えます。同じファイルで 1 つ直して 1 つ増やすと、通ってしまいます。
+- Oxlint の一覧が効くのは、`error` のルールだけです。
+- Oxlint 1.96 では、この 2 つのオプションは `--help` に出ません。
 
 整形は、入れるときに、全体を 1 回で整形します。その commit は、`.git-blame-ignore-revs` に書いて、`git blame` から外します。
 
@@ -155,7 +168,7 @@ Markdown は整形しません。文書の形は、[文書向け](../document/RE
 `.dependency-cruiser.mjs`:
 
 ```js
-import base from "textlint-rule-preset-development-rule/typescript/dependency-cruiser/base.mjs";
+import base from "textlint-rule-preset-check-presets/typescript/dependency-cruiser/base.mjs";
 
 export default {
   ...base,
@@ -167,7 +180,7 @@ TypeScript のファイルは swc で読みます（`parser: "swc"`）。使う�
 
 合否は、`check-depcruise <対象のパス>...` で決めます。結果の数を見て合否を決めるコマンドです。
 
-dependency-cruiser の終了コードは使いません。違反の件数そのもので 256 件で 0 に戻り、1 つもファイルを読めなくても通るためです。
+dependency-cruiser の終了コードは使いません。終了コードは違反の件数そのもので、256 件のときは 0 に戻ります。1 つもファイルを読めなくても通ります。
 
 ```json
 {
@@ -181,6 +194,6 @@ dependency-cruiser の終了コードは使いません。違反の件数その�
 
 ```json
 {
-  "lint:dup": "jscpd --config node_modules/textlint-rule-preset-development-rule/typescript/jscpd.json src scripts"
+  "lint:dup": "jscpd --config node_modules/textlint-rule-preset-check-presets/typescript/jscpd.json src scripts"
 }
 ```
