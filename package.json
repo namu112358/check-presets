@@ -20,10 +20,11 @@
     "./package.json": "./package.json",
     "./typescript/oxfmt.json": "./typescript/oxfmt.json",
     "./typescript/dependency-cruiser/base.mjs": "./typescript/dependency-cruiser/base.mjs",
-    "./typescript/jscpd.json": "./typescript/jscpd.json"
+    "./typescript/jscpd.json": "./typescript/jscpd.json",
+    "./typescript/vitest/base.mjs": "./typescript/vitest/base.mjs"
   },
   "scripts": {
-    "test": "node document/textlint/test/run.mjs && node typescript/oxlint/test/run.mjs && node --test typescript/dependency-cruiser/test/run.mjs",
+    "test": "node document/textlint/test/run.mjs && node typescript/oxlint/test/run.mjs && node --test typescript/dependency-cruiser/test/run.mjs && node typescript/vitest/test/run.mjs",
     "lint": "oxlint",
     "lint:docs": "textlint README.md \"*/README.md\"",
     "lint:md": "markdownlint-cli2 README.md \"*/README.md\"",
@@ -43,14 +44,16 @@
     "oxlint": "1.96.0",
     "oxlint-tsgolint": "7.0.2009",
     "textlint": "16.1.4",
-    "textlint-rule-preset-check-presets": "file:."
+    "textlint-rule-preset-check-presets": "file:.",
+    "vitest": "5.1.2"
   },
   "peerDependencies": {
     "dependency-cruiser": ">=18",
     "jscpd": ">=5",
     "oxlint": ">=1.96.0",
     "oxlint-tsgolint": ">=7",
-    "textlint": ">=15"
+    "textlint": ">=15",
+    "vitest": ">=4"
   },
   "peerDependenciesMeta": {
     "oxlint": {
@@ -66,6 +69,9 @@
       "optional": true
     },
     "jscpd": {
+      "optional": true
+    },
+    "vitest": {
       "optional": true
     }
   }

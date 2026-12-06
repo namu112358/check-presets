@@ -10,6 +10,7 @@ TypeScript と JavaScript のコードのための検査です。型（tsconfig�
 | dependency-cruiser の設定 | `dependency-cruiser/base.mjs` | 依存の向きの共通の決まり |
 | 依存の向きの合否 | `check-depcruise` のコマンド | dependency-cruiser の結果から合否を決める |
 | jscpd の設定 | `jscpd.json` | コードの重複 |
+| Vitest の設定 | `vitest/base.mjs` | テストの動かし方 |
 
 ## 使い方
 
@@ -197,3 +198,32 @@ dependency-cruiser の終了コードは使いません。終了コードは違�
   "lint:dup": "jscpd --config node_modules/textlint-rule-preset-check-presets/typescript/jscpd.json src scripts"
 }
 ```
+
+## テスト（Vitest）
+
+テストの結果が、動かす人や順番で変わらないようにします。
+
+| 設定 | 理由 |
+| --- | --- |
+| `allowOnly: false` | `only` を残すと、ほかのテストが黙って外れる。CI の外でも止める |
+| `retry: 0` | 落ちたテストを流し直して通すと、不安定なテストが隠れる |
+| `passWithNoTests: false` | テストを 1 つも見つけられないときに、通さない |
+| `restoreMocks`・`unstubEnvs`・`unstubGlobals` | 差し替えた関数・環境変数・グローバルを、テストごとに元へ戻す。前のテストの差し替えに頼るテストを作らせない |
+
+`vitest.config.mjs`:
+
+```js
+import { defineConfig, mergeConfig } from "vitest/config";
+import base from "textlint-rule-preset-check-presets/typescript/vitest/base.mjs";
+
+export default mergeConfig(
+  base,
+  defineConfig({
+    test: {
+      include: ["src/**/*.test.ts"],
+    },
+  }),
+);
+```
+
+対象のファイルや、ブラウザの環境などは、使う側で足します。
