@@ -4,6 +4,9 @@
   "private": true,
   "description": "TypeScript と日本語の Markdown のための、共有できる検査と整形の設定",
   "license": "MIT",
+  "bin": {
+    "check-depcruise": "./typescript/dependency-cruiser/check.mjs"
+  },
   "files": [
     "document/",
     "typescript/"
@@ -15,10 +18,12 @@
     "./markdownlint": "./document/markdownlint.json",
     "./typescript/tsconfig.json": "./typescript/tsconfig.json",
     "./package.json": "./package.json",
-    "./typescript/oxfmt.json": "./typescript/oxfmt.json"
+    "./typescript/oxfmt.json": "./typescript/oxfmt.json",
+    "./typescript/dependency-cruiser/base.mjs": "./typescript/dependency-cruiser/base.mjs",
+    "./typescript/jscpd.json": "./typescript/jscpd.json"
   },
   "scripts": {
-    "test": "node document/textlint/test/run.mjs && node typescript/oxlint/test/run.mjs",
+    "test": "node document/textlint/test/run.mjs && node typescript/oxlint/test/run.mjs && node --test typescript/dependency-cruiser/test/run.mjs",
     "lint": "oxlint",
     "lint:docs": "textlint README.md \"*/README.md\"",
     "lint:md": "markdownlint-cli2 README.md \"*/README.md\"",
@@ -41,6 +46,8 @@
     "textlint-rule-preset-development-rule": "file:."
   },
   "peerDependencies": {
+    "dependency-cruiser": ">=18",
+    "jscpd": ">=5",
     "oxlint": ">=1.96.0",
     "oxlint-tsgolint": ">=7",
     "textlint": ">=15"
@@ -53,6 +60,12 @@
       "optional": true
     },
     "textlint": {
+      "optional": true
+    },
+    "dependency-cruiser": {
+      "optional": true
+    },
+    "jscpd": {
       "optional": true
     }
   }
