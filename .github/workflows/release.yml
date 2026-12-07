@@ -1,4 +1,6 @@
-# main への push のたびに、Conventional Commits の題から次の版を決め、タグと Release を作る。
+# main への push のたびに、Conventional Commits の題から次の版を決め、タグと Release を作り、npm に出す。
+# npm には trusted publishing（GitHub Actions の OIDC）で出すので、npm のトークンを置かない。
+# npm の側で、このリポジトリのこのワークフローを、パッケージの trusted publisher に登録しておく。
 name: release
 
 on:
@@ -9,6 +11,8 @@ permissions:
   contents: write
   issues: write
   pull-requests: write
+  # npm の trusted publishing と、来歴（provenance）の署名に使う
+  id-token: write
 
 concurrency:
   group: release
@@ -27,7 +31,8 @@ jobs:
         with:
           node-version: 26
           cache: npm
-      - run: npm ci
+      # 依存の導入時のスクリプトを流さない。このジョブは npm に出す権限（id-token）を持つため
+      - run: npm ci --ignore-scripts
       - run: npx semantic-release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

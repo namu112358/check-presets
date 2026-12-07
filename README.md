@@ -27,25 +27,28 @@ TypeScript のコードと、日本語で書く Markdown の文書のための�
 
 ## 入れ方
 
-npm には公開していません。Git のタグで版を指定して入れます。
+npm に `@namu112358/check-presets` の名前で出しています。入れるときは、別名（`npm:`）で名前を替えて入れます。
 
 ```json
 {
   "devDependencies": {
-    "textlint-rule-preset-check-presets": "github:namu112358/check-presets#v1.0.0"
+    "textlint-rule-preset-check-presets": "npm:@namu112358/check-presets@1.3.0"
   }
 }
 ```
 
-- 左の名前は、この形のままにします。textlint は、名前が `textlint-rule-preset-` で始まるパッケージをプリセットとして読むためです。
-- 右は、版のタグで指定します。入る commit は lockfile が記録するので、`--frozen-lockfile` で入れる限り、タグを付け替えられても中身は変わりません。
+- 左の名前は、この形のままにします。textlint は、名前が `textlint-rule-preset-` で始まるパッケージをプリセットとして読むためです。向け先ごとの説明の設定の例も、この名前で書いています。
+- 右は、版を 1 つに決めて書きます。範囲（`^` など）は使いません。
 - 新しい版は、Dependabot の `npm` の更新が PR で出します。変わった中身は、GitHub の Release の説明にあります。
+- npm の版には来歴（provenance）が付きます。どの commit とワークフローから作った版かを、npm の画面で確かめられます。
+
+v1.2.0 までは、npm に出していません。Git のタグで入れている場合は、上の形に替えます。Git のタグで入れる形は、`github:namu112358/check-presets#v1.2.0` です。
 
 ### 版
 
 版は `vX.Y.Z` の形です。PR の題は [Conventional Commits](https://www.conventionalcommits.org/ja/v1.0.0/) の形（`<種類>: <日本語の文>`）で書きます。
 
-main へのマージのたびに、semantic-release が題の頭から次の版を決め、タグと Release を作ります。版を出さない変更（`docs:`・`ci:`・`chore:` など）だけなら、版は上がりません。
+main へのマージのたびに、semantic-release が題の頭から次の版を決め、タグと Release を作り、npm に出します。npm へは trusted publishing（GitHub Actions の OIDC）で出すので、npm のトークンは置きません。版を出さない変更（`docs:`・`ci:`・`chore:` など）だけなら、版は上がりません。
 
 | 変更 | 題の頭 | 版 |
 | --- | --- | --- |
