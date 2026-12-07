@@ -1,9 +1,12 @@
 {
-  "name": "check-presets",
+  "name": "@namu112358/check-presets",
   "version": "0.0.0-semantically-released",
-  "private": true,
   "description": "TypeScript と日本語の Markdown のための、共有できる検査と整形の設定",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/namu112358/check-presets.git"
+  },
   "bin": {
     "check-depcruise": "./typescript/dependency-cruiser/check.mjs"
   },
@@ -23,6 +26,10 @@
     "./typescript/jscpd.json": "./typescript/jscpd.json",
     "./typescript/vitest/base.mjs": "./typescript/vitest/base.mjs",
     "./typescript/playwright/base.mjs": "./typescript/playwright/base.mjs"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   },
   "scripts": {
     "test": "node document/textlint/test/run.mjs && node typescript/oxlint/test/run.mjs && node --test typescript/dependency-cruiser/test/run.mjs && node typescript/vitest/test/run.mjs && node typescript/playwright/test/run.mjs",
