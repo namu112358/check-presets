@@ -9,6 +9,12 @@ TypeScript のコードと、日本語で書く Markdown の文書のための�
 | 文書 | textlint のプリセット、markdownlint の設定 | [document/README.md](document/README.md) |
 | TypeScript | tsconfig の土台、Oxlint の設定、Oxfmt の設定 | [typescript/README.md](typescript/README.md) |
 
+## 中身の一覧
+
+`catalog.json` に、向け先ごとの設定ファイルと役目を並べています。各向け先の README の表は、ここから `npm run catalog` で作ります。表を手で直さず、`catalog.json` を直します。
+
+使う側の文書は、入れたパッケージの `catalog.json` を読んで、置き場の一覧を作れます。読み込む名前は `textlint-rule-preset-check-presets/catalog.json` です。
+
 ## 考え方
 
 ルールは、あるべき形で決めます。今あるコードや文書に合わせて、緩めません。
