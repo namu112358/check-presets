@@ -71,6 +71,17 @@ main へのマージのたびに、semantic-release が題の頭から次の版�
 
 ルールを足すときは、ルールのファイル・テストの例・向け先の説明の表の 3 つを、同じ PR でそろえます。
 
+### 依存の版の上書き
+
+開発に使う道具の下の依存に脆弱性があり、道具の側がまだ直った版を受けないときは、`package.json` の `overrides` で版を上書きします。使う側には届きません。npm は、入れたパッケージの `overrides` を読まないためです。
+
+| 上書き | 理由 | 消せるとき |
+| --- | --- | --- |
+| `textlint` の下の `glob` を 14.0.8 に | glob 13 と、その下の minimatch 10 の脆弱性 | `textlint` が glob 14 以降を求めるようになったとき |
+| `micromark-extension-math` の下の `katex` を 0.19.1 に | katex 0.18.1 までの脆弱性 | `micromark-extension-math` が katex 0.18.2 以降を求めるようになったとき |
+
+上書きを消せるかは、上の道具（`textlint`・`markdownlint-cli2`）を上げる PR で確かめます。`npm` が中に同梱する依存（`tar` など）は、上書きできません。`npm` の新しい版を待ちます。
+
 ## ライセンス
 
 [MIT](LICENSE)

@@ -89,5 +89,13 @@
     "@playwright/test": {
       "optional": true
     }
+  },
+  "overrides": {
+    "micromark-extension-math": {
+      "katex": "0.19.1"
+    },
+    "textlint": {
+      "glob": "14.0.8"
+    }
   }
 }

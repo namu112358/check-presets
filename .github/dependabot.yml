@@ -1,10 +1,15 @@
 # アクションと npm の依存の更新の PR を、週に 1 回まとめて出す。
+# 版の更新は、公開から 3 日経った版だけにする。出てすぐに取り下げられる版や、乗っ取られて出た版を避けるため。
+# 3 日は Dependabot の既定と同じだが、既定が変わっても保つように書いておく。
+# security updates には cooldown が効かないので、脆弱性の直しはすぐに出る。
 version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 3
     groups:
       actions:
         patterns: ["*"]
@@ -12,6 +17,8 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 3
     groups:
       npm:
         patterns: ["*"]
