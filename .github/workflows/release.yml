@@ -1,6 +1,6 @@
 # main への push のたびに、Conventional Commits の題から次の版を決め、タグと Release を作り、npm に出す。
 # npm には trusted publishing（GitHub Actions の OIDC）で出すので、npm のトークンを置かない。
-# npm の側で、このリポジトリのこのワークフローを、パッケージの trusted publisher に登録しておく。
+# npm の側で、このリポジトリのこのワークフローを、2 つのパッケージそれぞれの trusted publisher に登録しておく。
 name: release
 
 on:

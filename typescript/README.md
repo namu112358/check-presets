@@ -31,9 +31,9 @@ npm install --save-dev --save-exact oxlint oxlint-tsgolint oxfmt
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "extends": [
-    "./node_modules/textlint-rule-preset-check-presets/typescript/oxlint/base.json",
-    "./node_modules/textlint-rule-preset-check-presets/typescript/oxlint/react.json",
-    "./node_modules/textlint-rule-preset-check-presets/typescript/oxlint/next.json"
+    "./node_modules/@namu112358/check-presets/typescript/oxlint/base.json",
+    "./node_modules/@namu112358/check-presets/typescript/oxlint/react.json",
+    "./node_modules/@namu112358/check-presets/typescript/oxlint/next.json"
   ],
   "options": {
     "typeAware": true,
@@ -49,7 +49,7 @@ npm install --save-dev --save-exact oxlint oxlint-tsgolint oxfmt
 `oxfmt.config.mjs`:
 
 ```js
-import base from "textlint-rule-preset-check-presets/typescript/oxfmt.json" with { type: "json" };
+import base from "@namu112358/check-presets/typescript/oxfmt.json" with { type: "json" };
 
 export default base;
 ```
@@ -64,7 +64,7 @@ Oxfmt が自分で見つける設定ファイルは `.oxfmtrc.json` だけなの
 
 ```json
 {
-  "extends": ["textlint-rule-preset-check-presets/typescript/tsconfig.json"]
+  "extends": ["@namu112358/check-presets/typescript/tsconfig.json"]
 }
 ```
 
@@ -174,7 +174,7 @@ Markdown は整形しません。文書の形は、[文書向け](../document/RE
 `.dependency-cruiser.mjs`:
 
 ```js
-import base from "textlint-rule-preset-check-presets/typescript/dependency-cruiser/base.mjs";
+import base from "@namu112358/check-presets/typescript/dependency-cruiser/base.mjs";
 
 export default {
   ...base,
@@ -200,7 +200,7 @@ dependency-cruiser の終了コードは使いません。終了コードは違�
 
 ```json
 {
-  "lint:dup": "jscpd --config node_modules/textlint-rule-preset-check-presets/typescript/jscpd.json src scripts"
+  "lint:dup": "jscpd --config node_modules/@namu112358/check-presets/typescript/jscpd.json src scripts"
 }
 ```
 
@@ -219,7 +219,7 @@ dependency-cruiser の終了コードは使いません。終了コードは違�
 
 ```js
 import { defineConfig, mergeConfig } from "vitest/config";
-import base from "textlint-rule-preset-check-presets/typescript/vitest/base.mjs";
+import base from "@namu112358/check-presets/typescript/vitest/base.mjs";
 
 export default mergeConfig(
   base,
@@ -247,7 +247,7 @@ export default mergeConfig(
 
 ```ts
 import { defineConfig } from "@playwright/test";
-import base from "textlint-rule-preset-check-presets/typescript/playwright/base.mjs";
+import base from "@namu112358/check-presets/typescript/playwright/base.mjs";
 
 export default defineConfig({
   ...base,

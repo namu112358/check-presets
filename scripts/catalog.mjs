@@ -1,6 +1,6 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 
-/** @typedef {{ name: string, files: string[], role: string, command?: string }} Item */
+/** @typedef {{ name: string, files: string[], role: string, command?: string, package?: string }} Item */
 
 const START = "<!-- catalog:start -->";
 const END = "<!-- catalog:end -->";
@@ -11,6 +11,7 @@ const catalog = JSON.parse(readFileSync("catalog.json", "utf8"));
 /** @param {Item} item */
 function place(item) {
   if (item.command !== undefined) return `\`${item.command}\` のコマンド`;
+  if (item.package !== undefined) return `\`${item.package}\` のパッケージ`;
   return item.files.map((file) => `\`${file}\``).join("・");
 }
 

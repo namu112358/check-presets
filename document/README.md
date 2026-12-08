@@ -6,7 +6,7 @@
 
 | もの | 場所 | 役目 |
 | --- | --- | --- |
-| textlint のプリセット | `textlint/index.js` | 書き方の検査 |
+| textlint のプリセット | `@namu112358/textlint-rule-preset-check-presets` のパッケージ | 書き方の検査 |
 | markdownlint の設定 | `markdownlint.json` | Markdown の形の検査 |
 
 <!-- catalog:end -->
@@ -20,7 +20,7 @@
 ```json
 {
   "rules": {
-    "preset-check-presets": true
+    "@namu112358/textlint-rule-preset-check-presets": true
   }
 }
 ```
@@ -29,7 +29,7 @@
 
 ```json
 {
-  "config": { "extends": "./node_modules/textlint-rule-preset-check-presets/document/markdownlint.json" }
+  "config": { "extends": "./node_modules/@namu112358/check-presets/document/markdownlint.json" }
 }
 ```
 
@@ -47,7 +47,7 @@
 ```json
 {
   "rules": {
-    "preset-check-presets": {
+    "@namu112358/textlint-rule-preset-check-presets": {
       "paragraph-sentences": { "severity": "error", "max": 4 }
     }
   }

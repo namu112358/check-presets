@@ -13,7 +13,7 @@ TypeScript のコードと、日本語で書く Markdown の文書のための�
 
 `catalog.json` に、向け先ごとの設定ファイルと役目を並べています。各向け先の README の表は、ここから `npm run catalog` で作ります。表を手で直さず、`catalog.json` を直します。
 
-使う側の文書は、入れたパッケージの `catalog.json` を読んで、置き場の一覧を作れます。読み込む名前は `textlint-rule-preset-check-presets/catalog.json` です。
+使う側の文書は、入れたパッケージの `catalog.json` を読んで、置き場の一覧を作れます。読み込む名前は `@namu112358/check-presets/catalog.json` です。
 
 ## 考え方
 
@@ -33,22 +33,37 @@ TypeScript のコードと、日本語で書く Markdown の文書のための�
 
 ## 入れ方
 
-npm に `@namu112358/check-presets` の名前で出しています。入れるときは、別名（`npm:`）で名前を替えて入れます。
+npm に、次の 2 つのパッケージで出しています。どちらも、本当の名前のまま入れます。
+
+| パッケージ | 中身 |
+| --- | --- |
+| `@namu112358/check-presets` | textlint のプリセットを除く、すべての設定 |
+| `@namu112358/textlint-rule-preset-check-presets` | textlint のプリセット |
 
 ```json
 {
   "devDependencies": {
-    "textlint-rule-preset-check-presets": "npm:@namu112358/check-presets@1.3.0"
+    "@namu112358/check-presets": "2.0.0",
+    "@namu112358/textlint-rule-preset-check-presets": "2.0.0"
   }
 }
 ```
 
-- 左の名前は、この形のままにします。textlint は、名前が `textlint-rule-preset-` で始まるパッケージをプリセットとして読むためです。向け先ごとの説明の設定の例も、この名前で書いています。
-- 右は、版を 1 つに決めて書きます。範囲（`^` など）は使いません。
+- textlint のプリセットだけを、別のパッケージにしています。textlint は、スコープを除いた名前が `textlint-rule-preset-` で始まるパッケージを、プリセットとして読むためです。textlint を使わないリポジトリは、入れなくて構いません。
+- 2 つのパッケージは、いつも同じ版で出します。版は、1 つに決めて書きます。範囲（`^` など）は使いません。
 - 新しい版は、Dependabot の `npm` の更新が PR で出します。変わった中身は、GitHub の Release の説明にあります。
 - npm の版には来歴（provenance）が付きます。どの commit とワークフローから作った版かを、npm の画面で確かめられます。
 
-v1.2.0 までは、npm に出していません。Git のタグで入れている場合は、上の形に替えます。Git のタグで入れる形は、`github:namu112358/check-presets#v1.2.0` です。
+### v1 から上げるとき
+
+v1 は、1 つのパッケージを、別名の `textlint-rule-preset-check-presets` で入れていました。v2 では、次のように替えます。
+
+- `package.json`: 別名の行を消し、上の 2 つのパッケージを入れる。
+- 設定のファイル: `textlint-rule-preset-check-presets/` を `@namu112358/check-presets/` に替える。`./node_modules/` から始まるパスも同じ。
+- `.textlintrc.json`: `preset-check-presets` を `@namu112358/textlint-rule-preset-check-presets` に替える。
+- textlint のルールの名前: 頭が `check-presets/` から `@namu112358/check-presets/` に変わる。文書の中の `textlint-disable` のコメントなどで書いている所を替える。
+
+v1.2.0 までは、npm に出していません。Git のタグで入れている場合も、上と同じに替えます。Git のタグで入れる形は、`github:namu112358/check-presets#v1.2.0` です。
 
 ### 版
 

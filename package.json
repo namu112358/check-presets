@@ -10,15 +10,17 @@
   "bin": {
     "check-depcruise": "./typescript/dependency-cruiser/check.mjs"
   },
+  "workspaces": [
+    "document/textlint"
+  ],
   "files": [
     "document/",
+    "!document/textlint/",
     "typescript/",
     "catalog.json"
   ],
   "type": "commonjs",
-  "main": "./document/textlint/index.js",
   "exports": {
-    ".": "./document/textlint/index.js",
     "./markdownlint": "./document/markdownlint.json",
     "./typescript/tsconfig.json": "./typescript/tsconfig.json",
     "./package.json": "./package.json",
@@ -36,17 +38,13 @@
   "scripts": {
     "test": "node document/textlint/test/run.mjs && node typescript/oxlint/test/run.mjs && node --test typescript/dependency-cruiser/test/run.mjs && node typescript/vitest/test/run.mjs && node typescript/playwright/test/run.mjs && node scripts/test/catalog.mjs",
     "lint": "oxlint",
-    "lint:docs": "textlint README.md \"*/README.md\"",
-    "lint:md": "markdownlint-cli2 README.md \"*/README.md\"",
+    "lint:docs": "textlint README.md \"*/README.md\" document/textlint/README.md",
+    "lint:md": "markdownlint-cli2 README.md \"*/README.md\" document/textlint/README.md",
     "format": "oxfmt -c oxfmt.config.mjs",
     "format:check": "oxfmt -c oxfmt.config.mjs --check",
     "check": "npm test && npm run catalog:check && npm run lint && npm run format:check && npm run lint:docs && npm run lint:md",
     "catalog": "node scripts/catalog.mjs",
     "catalog:check": "node scripts/catalog.mjs --check"
-  },
-  "dependencies": {
-    "textlint-rule-ja-space-between-half-and-full-width": "3.1.0",
-    "textlint-rule-preset-ja-technical-writing": "12.1.0"
   },
   "devDependencies": {
     "@playwright/test": "1.65.2",
@@ -59,7 +57,6 @@
     "oxlint-tsgolint": "7.0.2009",
     "semantic-release": "26.0.1",
     "textlint": "16.1.4",
-    "textlint-rule-preset-check-presets": "file:.",
     "vitest": "5.1.2"
   },
   "peerDependencies": {
@@ -68,7 +65,6 @@
     "jscpd": ">=5",
     "oxlint": ">=1.96.0",
     "oxlint-tsgolint": ">=7",
-    "textlint": ">=15",
     "vitest": ">=4"
   },
   "peerDependenciesMeta": {
@@ -76,9 +72,6 @@
       "optional": true
     },
     "oxlint-tsgolint": {
-      "optional": true
-    },
-    "textlint": {
       "optional": true
     },
     "dependency-cruiser": {

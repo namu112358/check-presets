@@ -38,6 +38,19 @@ writeFileSync(
 );
 cases.push(["catalog.json に無いファイルがあると落ちる", run(missingDir) === 1]);
 
+const packageDir = workspace(stale);
+writeFileSync(
+  join(packageDir, "catalog.json"),
+  JSON.stringify({ tools: [{ name: "設定", package: "@a/b", files: ["a.json"], role: "役目" }] }),
+);
+cases.push([
+  "別のパッケージのものは、場所にパッケージの名前を書く",
+  run(packageDir) === 0 &&
+    readFileSync(join(packageDir, "tools/README.md"), "utf8").includes(
+      "| 設定 | `@a/b` のパッケージ | 役目 |",
+    ),
+]);
+
 let bad = 0;
 for (const [name, ok] of cases) {
   if (!ok) bad++;

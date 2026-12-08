@@ -1,5 +1,5 @@
 {
   "rules": {
-    "preset-check-presets": true
+    "@namu112358/textlint-rule-preset-check-presets": true
   }
 }

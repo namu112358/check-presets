@@ -1,0 +1,33 @@
+{
+  "name": "@namu112358/textlint-rule-preset-check-presets",
+  "version": "0.0.0-semantically-released",
+  "description": "日本語で書く Markdown の文書のための、共有できる textlint のプリセット",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/namu112358/check-presets.git",
+    "directory": "document/textlint"
+  },
+  "files": [
+    "index.js",
+    "lib/",
+    "rules/"
+  ],
+  "type": "commonjs",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "dependencies": {
+    "textlint-rule-ja-space-between-half-and-full-width": "3.1.0",
+    "textlint-rule-preset-ja-technical-writing": "12.1.0"
+  },
+  "peerDependencies": {
+    "textlint": ">=15"
+  }
+}
